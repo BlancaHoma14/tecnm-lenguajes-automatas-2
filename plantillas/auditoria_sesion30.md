@@ -390,8 +390,11 @@ TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion30.md
 ### Reporte Crítico
 *¿Qué caso borde o problema omitió la IA y cómo lo solucionaste?*
 >Durante la revisión de la implementación identifiqué que, aunque la IA incorporó validaciones para los números y las operaciones aritméticas, todavía era necesario comprobar algunos casos que no aparecen en las pruebas principales del harness.
+
 Uno de los casos importantes es una cadena numérica que contiene caracteres adicionales, por ejemplo 12abc. No debe interpretarse como el número 12, porque no representa un entero completo. Para resolverlo, se utiliza strtoll() junto con la comprobación del apuntador fin y del indicador errno.
+
 También consideré el caso de una multiplicación cuyo resultado excede el límite de long long, así como la división entre cero. En esos casos no se debe realizar un plegado que produzca un valor incorrecto. 
+
 Otro aspecto que revisé fue el límite de memoria: cada instrucción debe ocupar menos de 64 caracteres y el resultado debe caber dentro de la capacidad indicada por cap.
 
 ---
