@@ -13,13 +13,13 @@
 *Describe qué problema o restricción de memoria/sintaxis identificaste al codificar a mano:*
 > Durante el desarrollo manual de la función ejecutar_programa() identifiqué algunas restricciones relacionadas con el almacenamiento de variables y la interpretación de las instrucciones del lenguaje.
 
-La primera restricción fue la capacidad de memoria destinada a guardar los nombres de las variables. La estructura Variable contiene un arreglo de 16 caracteres, por lo que permite almacenar nombres de hasta 15 caracteres, reservando una posición para el carácter terminador \0.
+> La primera restricción fue la capacidad de memoria destinada a guardar los nombres de las variables. La estructura Variable contiene un arreglo de 16 caracteres, por lo que permite almacenar nombres de hasta 15 caracteres, reservando una posición para el carácter terminador \0.
 
-Otra restricción fue la cantidad de variables disponibles, ya que el programa utiliza una tabla de máximo 16 elementos.
+> Otra restricción fue la cantidad de variables disponibles, ya que el programa utiliza una tabla de máximo 16 elementos.
 
-También identifiqué restricciones de sintaxis, porque el lenguaje solamente permite asignaciones, instrucciones return y operaciones matemáticas básicas como suma, resta y multiplicación. Cada expresión admite como máximo un operador entre dos átomos.
+> También identifiqué restricciones de sintaxis, porque el lenguaje solamente permite asignaciones, instrucciones return y operaciones matemáticas básicas como suma, resta y multiplicación. Cada expresión admite como máximo un operador entre dos átomos.
 
-Para resolver estas restricciones utilicé una tabla de variables, funciones auxiliares para recorrer el texto fuente y validaciones para controlar el almacenamiento y la interpretación de las instrucciones.
+> Para resolver estas restricciones utilicé una tabla de variables, funciones auxiliares para recorrer el texto fuente y validaciones para controlar el almacenamiento y la interpretación de las instrucciones.
 
 ---
 
@@ -35,43 +35,43 @@ Para resolver estas restricciones utilicé una tabla de variables, funciones aux
 
 ### 2.2 Prompt Estructurado
 ```text
-**CONTRATO C-R-E-O**
+CONTRATO C-R-E-O**
 
-**C – Contexto:** Estoy desarrollando un compilador en lenguaje C para la materia Lenguajes y Autómatas II. Necesito completar la función ejecutar_programa() del archivo artesano_sesion40_c.c. El programa interpreta un pequeño lenguaje que permite realizar asignaciones de variables y operaciones matemáticas.
+C – Contexto:** Estoy desarrollando un compilador en lenguaje C para la materia Lenguajes y Autómatas II. Necesito completar la función ejecutar_programa() del archivo artesano_sesion40_c.c. El programa interpreta un pequeño lenguaje que permite realizar asignaciones de variables y operaciones matemáticas.
 
-**R – Rol:** Actúa como un desarrollador experto en lenguaje C, compiladores e intérpretes. Analiza el código existente y propón una implementación clara, organizada y eficiente.
+R – Rol:** Actúa como un desarrollador experto en lenguaje C, compiladores e intérpretes. Analiza el código existente y propón una implementación clara, organizada y eficiente.
 
-**E – Especificación:** Implementa la función long ejecutar_programa(const char *fuente) respetando las siguientes condiciones:
+E – Especificación:** Implementa la función long ejecutar_programa(const char *fuente) respetando las siguientes condiciones:
 
-1. No modificar la firma de la función.
+    1. No modificar la firma de la función.
 
-2. No incluir una función main().
+    2. No incluir una función main().
 
-3. Utilizar la estructura Variable definida en api_sesion40.h.
+    3. Utilizar la estructura Variable definida en api_sesion40.h.
 
-4. Recorrer las instrucciones separadas por punto y coma.
+    4. Recorrer las instrucciones separadas por punto y coma.
 
-5. Reconocer asignaciones de variables.
+    5. Reconocer asignaciones de variables.
 
-6. Permitir las operaciones +, - y *.
+    6. Permitir las operaciones +, - y *.
 
-7. Actualizar las variables cuando se les asigne un nuevo valor.
+    7. Actualizar las variables cuando se les asigne un nuevo valor.
 
-8. Permitir un máximo de 16 variables.
+    8. Permitir un máximo de 16 variables.
 
-9. Reconocer la instrucción return y finalizar la ejecución al encontrarla.
+    9. Reconocer la instrucción return y finalizar la ejecución al encontrarla.
 
-10. Las variables no declaradas deben devolver cero.
+    10. Las variables no declaradas deben devolver cero.
 
-11. Si no existe return, el programa está vacío o la fuente es NULL, devolver cero.
+    11. Si no existe return, el programa está vacío o la fuente es NULL, devolver cero.
 
-12. Utilizar los ayudantes proporcionados: saltar, es_letra, leer_nombre, buscar y evaluar.
+    12. Utilizar los ayudantes proporcionados: saltar, es_letra, leer_nombre, buscar y evaluar.
 
-13. Mejorar la validación de las instrucciones y evitar accesos fuera de los límites de la tabla.
+    13. Mejorar la validación de las instrucciones y evitar accesos fuera de los límites de la tabla.
 
-14. El código debe compilar con gcc -std=c11 -Wall -Wextra -Werror.
+    14. El código debe compilar con gcc -std=c11 -Wall -Wextra -Werror.
 
-**O – Output:** Entrega el código completo de la función ejecutar_programa(), explica su funcionamiento, identifica las mejoras respecto a una solución manual y verifica que supere los seis casos del harness proporcionado.
+O – Output:** Entrega el código completo de la función ejecutar_programa(), explica su funcionamiento, identifica las mejoras respecto a una solución manual y verifica que supere los seis casos del harness proporcionado.
 ```
 
 ---
@@ -368,34 +368,34 @@ RESULTADO: 6/6 pruebas superadas
 TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion40.md
 ```
 
-* [✓] Caso base y límites superados sin *Crash*.
-* [✓] No existen accesos fuera de límites ni *Memory Leaks*.
-* [✓] La complejidad teórica coincide con la implementada.
+* [x] Caso base y límites superados sin *Crash*.
+* [x] No existen accesos fuera de límites ni *Memory Leaks*.
+* [x] La complejidad teórica coincide con la implementada.
 
 ### Reporte Crítico
 *¿Qué caso borde o problema omitió la IA y cómo lo solucionaste?*
 > Durante la revisión de la implementación generada por inteligencia artificial identifiqué un caso borde relacionado con los nombres de variables demasiado largos.
 
-La función leer_nombre() utiliza un arreglo de 16 caracteres. Cuando encuentra un identificador más largo de lo permitido, puede guardar únicamente los primeros 15 caracteres y descartar el resto del nombre.
+> La función leer_nombre() utiliza un arreglo de 16 caracteres. Cuando encuentra un identificador más largo de lo permitido, puede guardar únicamente los primeros 15 caracteres y descartar el resto del nombre.
 
-Esto puede provocar que dos identificadores diferentes sean interpretados como si fueran el mismo.
+> Esto puede provocar que dos identificadores diferentes sean interpretados como si fueran el mismo.
 
-Por ejemplo:
+> Por ejemplo:
 
-abcdefghijklmno = 9;
+> abcdefghijklmno = 9;
 return abcdefghijklmnop;
 
-El primer identificador tiene 15 caracteres y el segundo tiene 16.
+> El primer identificador tiene 15 caracteres y el segundo tiene 16.
 
-El problema se encuentra en que el ayudante leer_atomo() no valida explícitamente la longitud completa del identificador antes de buscarlo en la tabla de variables.
+> El problema se encuentra en que el ayudante leer_atomo() no valida explícitamente la longitud completa del identificador antes de buscarlo en la tabla de variables.
 
-Solución propuesta:
+> Solución propuesta:
 
-Revisé la función encargada de leer los identificadores y determiné que es necesario incorporar una validación de longitud también dentro de leer_atomo().
+> Revisé la función encargada de leer los identificadores y determiné que es necesario incorporar una validación de longitud también dentro de leer_atomo().
 
-La corrección debe detectar los nombres que superen los 15 caracteres y rechazarlos como identificadores inválidos, evitando que sean interpretados mediante nombres truncados.
+> La corrección debe detectar los nombres que superen los 15 caracteres y rechazarlos como identificadores inválidos, evitando que sean interpretados mediante nombres truncados.
 
-Este análisis me permitió comprender que las pruebas proporcionadas por el harness comprueban los casos principales, pero no garantizan que el programa esté libre de todos los errores posibles.
+> Este análisis me permitió comprender que las pruebas proporcionadas por el harness comprueban los casos principales, pero no garantizan que el programa esté libre de todos los errores posibles.
 
 ---
 **Firma digital:** [BlancaHoma14]
